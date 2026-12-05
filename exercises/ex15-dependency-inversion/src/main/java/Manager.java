@@ -19,7 +19,7 @@
  *
  * <p>Notice what you are <em>not</em> asked to do: you do not need to add a
  * second field, a second setter, or an {@code if} statement per worker type. That
- * is the payoff — once {@code Manager} depends on the abstraction, it works with
+ * is the payoff - once {@code Manager} depends on the abstraction, it works with
  * <em>any</em> implementation of {@code IWorker}, including ones that do not exist
  * yet. Edit only this file.
  *
@@ -28,9 +28,7 @@
  */
 public class Manager {
 
-  // TODO: the type of this field is the problem — it names a concrete class
-  //       rather than the abstraction. Change it to IWorker.
-  private Worker worker;
+  private IWorker worker;
 
   /**
    * Sets the worker that this manager manages.
@@ -38,9 +36,7 @@ public class Manager {
    * @param worker the worker to manage
    */
   public void setWorker(IWorker worker) {
-    // TODO: store the worker that was passed in, instead of ignoring it and
-    //       hard-coding a new Worker.
-    this.worker = new Worker();
+    this.worker = worker;
   }
 
   /**
